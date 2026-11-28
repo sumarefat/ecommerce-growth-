@@ -372,7 +372,7 @@ html { scroll-behavior: smooth; }
 <h2>Apply for the Shopify.dev Program</h2>
 <p>Fill in the details below to submit your store for review. Once submitted, your application is checked against Shopify's records and you'll hear back within 48 hours.</p>
 </div>
-<form action='/?application=submitted' class='apply-form' id='applicationForm' method='POST' name='program-application' data-netlify="true" data-netlify-honeypot="bot-field">
+<form action="/thank-you" class='apply-form' id='applicationForm' method="POST" name="program-application" data-netlify="true" data-netlify-honeypot="bot-field">
 <input name="form-name" type="hidden" value="program-application"/>
 <p hidden=""><label>Leave this field empty: <input name="bot-field"/></label></p>
 <div class="field"><label for="store-name">Store Name</label><input id="store-name" name="store_name" placeholder="e.g. Sage &amp; Stone" required="" type="text"/></div>
@@ -485,13 +485,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   window.addEventListener('hashchange', routeFromHash);
   routeFromHash();
-
-  // Redirect only after Netlify returns the successful form-submission URL.
-  const submissionParams = new URLSearchParams(window.location.search);
-  if (submissionParams.get('application') === 'submitted') {
-    window.location.replace('https://shopifyprogrampartner.netlify.app/');
-    return;
-  }
 
   const form = document.getElementById('applicationForm');
   if (form) {
